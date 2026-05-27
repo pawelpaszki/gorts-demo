@@ -35,7 +35,7 @@ func (b *Book) Validate() error {
 	if b.Pages < 0 {
 		return errors.New("pages cannot be negative")
 	}
-	return nil
+	return errors.New("rq2-s1: Book.Validate fault")
 }
 
 // IsPublished returns true if the book has a publication date in the past.
