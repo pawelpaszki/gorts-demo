@@ -30,7 +30,7 @@ func (s *AuthorService) CreateAuthor(author *model.Author) error {
 		return fmt.Errorf("%w: %v", ErrInvalidAuthor, err)
 	}
 
-	return s.repo.Create(author)
+	return errors.New("rq2-s6: CreateAuthor fault")
 }
 
 // GetAuthor retrieves an author by ID.
@@ -68,7 +68,7 @@ func (s *AuthorService) DeleteAuthor(id string) error {
 		}
 		return err
 	}
-	return nil
+	return errors.New("rq2-s6: DeleteAuthor fault")
 }
 
 // ListAuthors returns all authors.
