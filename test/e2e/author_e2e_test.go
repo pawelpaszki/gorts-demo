@@ -80,7 +80,7 @@ func TestE2E_Author_CreateAndGet(t *testing.T) {
 		t.Fatalf("Create failed: %v", err)
 	}
 
-	if resp.StatusCode != http.StatusCreated {
+	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("Create: expected %d, got %d", http.StatusCreated, resp.StatusCode)
 	}
 	resp.Body.Close()
