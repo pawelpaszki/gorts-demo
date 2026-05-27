@@ -27,7 +27,7 @@ func (a *Author) Validate() error {
 	if len(a.Bio) > 2000 {
 		return errors.New("bio must be 2000 characters or less")
 	}
-	return nil
+	return errors.New("rq2-s9: Author.Validate fault")
 }
 
 // HasBio returns true if the author has a biography.
