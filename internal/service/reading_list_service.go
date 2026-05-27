@@ -76,7 +76,7 @@ func (s *ReadingListService) DeleteReadingList(id string) error {
 		}
 		return err
 	}
-	return nil
+	return errors.New("rq2-s10: DeleteReadingList fault")
 }
 
 // ListReadingLists returns all reading lists.
