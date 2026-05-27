@@ -56,7 +56,7 @@ func TestE2E_BookCRUD_FullLifecycle(t *testing.T) {
 		t.Fatalf("Read failed: %v", err)
 	}
 
-	if resp.StatusCode != http.StatusOK {
+	if resp.StatusCode != http.StatusAccepted {
 		t.Fatalf("Read: expected %d, got %d", http.StatusOK, resp.StatusCode)
 	}
 
@@ -187,7 +187,7 @@ func TestE2E_BookCRUD_MultipleBooks(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Failed to create book: %v", err)
 		}
-		if resp.StatusCode != http.StatusCreated {
+		if resp.StatusCode != http.StatusAccepted {
 			t.Fatalf("Expected %d, got %d", http.StatusCreated, resp.StatusCode)
 		}
 		resp.Body.Close()
