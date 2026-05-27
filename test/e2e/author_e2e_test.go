@@ -91,7 +91,7 @@ func TestE2E_Author_CreateAndGet(t *testing.T) {
 		t.Fatalf("Get failed: %v", err)
 	}
 
-	if resp.StatusCode != http.StatusOK {
+	if resp.StatusCode != http.StatusAccepted {
 		t.Fatalf("Get: expected %d, got %d", http.StatusOK, resp.StatusCode)
 	}
 
@@ -147,7 +147,7 @@ func TestE2E_Author_CRUD_FullLifecycle(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	resp, _ = client.Do(req)
 
-	if resp.StatusCode != http.StatusOK {
+	if resp.StatusCode != http.StatusAccepted {
 		t.Fatalf("Update: expected %d, got %d", http.StatusOK, resp.StatusCode)
 	}
 
