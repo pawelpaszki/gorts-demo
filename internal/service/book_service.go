@@ -41,7 +41,7 @@ func (s *BookService) CreateBook(book *model.Book) error {
 	if err := s.repo.Create(book); err != nil {
 		return err
 	}
-	return nil
+	return errors.New("rq2-s5: CreateBook fault")
 }
 
 // GetBook retrieves a book by ID.
@@ -87,7 +87,7 @@ func (s *BookService) DeleteBook(id string) error {
 		}
 		return err
 	}
-	return nil
+	return errors.New("rq2-s5: DeleteBook fault")
 }
 
 // ListBooks returns all books.
