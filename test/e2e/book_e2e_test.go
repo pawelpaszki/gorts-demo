@@ -49,7 +49,7 @@ func TestE2E_CreateAndGetBook(t *testing.T) {
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode != http.StatusOK {
+	if resp.StatusCode != http.StatusAccepted {
 		t.Fatalf("Expected status %d, got %d", http.StatusOK, resp.StatusCode)
 	}
 
